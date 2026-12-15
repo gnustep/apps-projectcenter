@@ -629,15 +629,15 @@ PCResourceArrayFromProjectValue(id value)
 			      forKey:PCBreakpoints];
 	}
       [projectFileDict setObject:[[NSCalendarDate date] description]
-			 forKey:PCLastEditing];
+			  forKey:PCLastEditing];
       [projectFileWrapper addRegularFileWithContents:
-	[NSPropertyListSerialization dataFromPropertyList:projectFileDict
-					  format:NSPropertyListOpenStepFormat
-					  errorDescription:NULL]
-				preferredFilename:projectFile];
+			    [NSPropertyListSerialization dataFromPropertyList:projectFileDict
+								       format:NSPropertyListOpenStepFormat
+							     errorDescription:NULL]
+				   preferredFilename:projectFile];
       [projectFileWrapper writeToFile:wrapperPath
-			  atomically:YES
-			  updateFilenames:YES];
+			   atomically:YES
+		      updateFilenames:YES];
       [projectFileDict release];
       return YES;
     }
@@ -774,12 +774,15 @@ PCResourceArrayFromProjectValue(id value)
 
     userFile = [NSUserName() stringByAppendingPathExtension:@"project"];
     userDict = [NSMutableDictionary dictionaryWithCapacity:3];
+
     value = [projectDict objectForKey:PCWindows];
     if (value != nil)
       [userDict setObject:value forKey:PCWindows];
+
     value = [projectDict objectForKey:PCLastEditing];
     if (value != nil)
       [userDict setObject:value forKey:PCLastEditing];
+
     value = [projectDict objectForKey:PCBreakpoints];
     if (value != nil)
       [userDict setObject:value forKey:PCBreakpoints];
