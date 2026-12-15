@@ -618,16 +618,18 @@ PCResourceArrayFromProjectValue(id value)
   [windows setObject:NSStringFromRect([[projectBrowser view] frame])
               forKey:@"ProjectBrowser"];
 
+  // Breakpoints
+  if ([projectDict objectForKey:PCBreakpoints] != nil)
+    {
+      [projectFileDict setObject:[projectDict objectForKey:PCBreakpoints]
+			  forKey:PCBreakpoints];
+    }
   // Write to file and exit if preferences wasn't set to save panels
   if (!rememberWindows)
     {
       [projectFileDict setObject:windows forKey:PCWindows];
       [projectDict setObject:windows forKey:PCWindows];
-      if ([projectDict objectForKey:PCBreakpoints] != nil)
-	{
-	  [projectFileDict setObject:[projectDict objectForKey:PCBreakpoints]
-			      forKey:PCBreakpoints];
-	}
+
       [projectFileDict setObject:[[NSCalendarDate date] description]
 			  forKey:PCLastEditing];
       [projectFileWrapper addRegularFileWithContents:
